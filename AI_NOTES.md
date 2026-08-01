@@ -1,26 +1,74 @@
-# AI Notes
+# AI_NOTES.md
 
 ## AI Usage
 
-Artificial Intelligence tools were used as a learning and development assistant during this assignment.
+AI (ChatGPT) was used primarily as a learning, explanation, and code review assistant throughout the assignment.
 
-AI assistance included:
+## 1. AI-generated vs. self-written code
 
-- Explaining FastAPI concepts
-- Explaining REST API architecture
-- Understanding Pydantic models
-- Understanding HTTP methods
-- Understanding Python project structure
-- Explaining pytest testing
-- Reviewing implementation ideas
+### AI assistance
 
-## Verification
+AI assisted with:
 
-Every generated suggestion was:
+- Explaining FastAPI project structure.
+- Explaining REST API concepts.
+- Explaining FastAPI routing and request handling.
+- Explaining Pydantic models and request validation.
+- Explaining JSON file storage.
+- Explaining pytest testing.
+- Reviewing implementation and suggesting improvements.
+- Helping troubleshoot import and testing issues.
 
-- Reviewed manually
-- Integrated into the project by hand
-- Tested using FastAPI Swagger UI
-- Verified through automated pytest tests
+### Written and assembled by me
 
-The final implementation was validated to ensure all required endpoints function correctly.
+The project implementation was manually created and integrated, including:
+
+- Project folder structure.
+- FastAPI application setup.
+- Expense model.
+- JSON storage implementation.
+- API endpoints.
+- pytest test cases.
+- README documentation.
+- Git repository setup.
+
+Although AI provided guidance and example implementations, I manually integrated, modified, and tested the code before using it.
+
+---
+
+## 2. Validation and changes made
+
+All generated suggestions were reviewed before being added to the project.
+
+During development I:
+
+- Verified every endpoint using FastAPI Swagger UI.
+- Wrote and executed automated pytest tests.
+- Fixed routing issues after testing.
+- Corrected import path issues.
+- Added duplicate ID validation.
+- Added proper HTTP error handling using HTTPException.
+- Verified all API endpoints after every major change.
+
+The final project was tested successfully using:
+
+```bash
+python -m pytest -v
+```
+
+All tests passed before submission.
+
+---
+
+## 3. AI suggestions that were not used
+
+Several suggestions were intentionally not included:
+
+- Automatic ID generation was not implemented because the assignment specification explicitly includes `id` as part of the expense model.
+- Docker support was not added because it was an optional bonus feature and the core assignment was completed first.
+- Database integration (SQLite/PostgreSQL) was not added because the assignment specifically stated that in-memory or JSON file storage was acceptable.
+- Some suggested code refactoring was intentionally kept simpler to improve readability for reviewers.
+
+## Summary
+
+AI was used as a development assistant for learning, explanation, debugging, and reviewing code. Final implementation decisions, testing, debugging, and verification were performed manually before submission.

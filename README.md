@@ -1,10 +1,6 @@
 # Smart Expense Tracker API
 
-A RESTful API built with **FastAPI** to manage personal expenses.
-
-This project was developed as part of the **Software Engineering Apprenticeship 2026** take-home assignment.
-
----
+A RESTful API built with FastAPI to manage personal expenses. The API supports adding, viewing, filtering, calculating totals, and deleting expenses. Data is stored in a local JSON file without requiring a database.
 
 ## Features
 
@@ -14,10 +10,7 @@ This project was developed as part of the **Software Engineering Apprenticeship 
 - Calculate total expenses
 - Calculate total expenses by category
 - Delete an expense
-- Interactive Swagger API documentation
-- Automated API tests using pytest
-
----
+- Interactive API documentation using Swagger
 
 ## Tech Stack
 
@@ -27,18 +20,14 @@ This project was developed as part of the **Software Engineering Apprenticeship 
 - Pydantic
 - Pytest
 
----
-
 ## Project Structure
 
 ```
 expense_tracker/
-│
 ├── README.md
 ├── AI_NOTES.md
 ├── requirements.txt
 ├── .gitignore
-│
 ├── src/
 │   ├── __init__.py
 │   ├── main.py
@@ -46,66 +35,57 @@ expense_tracker/
 │   ├── routes.py
 │   ├── storage.py
 │   └── expenses.json
-│
 └── tests/
     ├── __init__.py
     └── test_api.py
 ```
 
----
-
 ## Installation
 
-Clone the repository
+Clone the repository:
 
 ```bash
-git clone <repository-url>
-cd expense_tracker
+git clone https://github.com/seshapubharath/smart-expense-tracker-api.git
+cd smart-expense-tracker-api
 ```
 
-Create Virtual Environment
-
-Windows
+Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-Activate
+Activate the virtual environment
 
-Git Bash
+**Git Bash**
 
 ```bash
 source venv/Scripts/activate
 ```
 
-Windows Command Prompt
+**Windows Command Prompt**
 
 ```cmd
 venv\Scripts\activate
 ```
 
-Install Dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## Running the API
+## Run the Server
 
 ```bash
 uvicorn src.main:app --reload
 ```
 
-Server runs at
+The API will be available at:
 
 ```
 http://127.0.0.1:8000
 ```
-
----
 
 ## API Documentation
 
@@ -121,35 +101,29 @@ ReDoc
 http://127.0.0.1:8000/redoc
 ```
 
----
-
-## Running Tests
+## Run Tests
 
 ```bash
 python -m pytest -v
 ```
 
-Expected Output
+Expected output:
 
 ```
-===== 5 passed =====
+5 passed
 ```
 
----
-
-## API Endpoints
+## Available Endpoints
 
 | Method | Endpoint | Description |
-|----------|----------|-------------|
-| GET | / | Health Check |
-| POST | /expenses | Add Expense |
-| GET | /expenses | Get All Expenses |
-| GET | /expenses/category/{category} | Filter by Category |
-| GET | /expenses/total | Total Expenses |
-| GET | /expenses/total/{category} | Category Total |
-| DELETE | /expenses/{expense_id} | Delete Expense |
-
----
+|--------|----------|-------------|
+| GET | `/` | Health check |
+| POST | `/expenses` | Add a new expense |
+| GET | `/expenses` | View all expenses |
+| GET | `/expenses/category/{category}` | Filter expenses by category |
+| GET | `/expenses/total` | Calculate overall total |
+| GET | `/expenses/total/{category}` | Calculate total for a category |
+| DELETE | `/expenses/{expense_id}` | Delete an expense |
 
 ## Sample Request
 
@@ -157,34 +131,18 @@ POST `/expenses`
 
 ```json
 {
-    "id":1,
-    "title":"Coffee",
-    "amount":150,
-    "category":"Food",
-    "date":"2026-08-01"
+  "id": 1,
+  "title": "Coffee",
+  "amount": 150,
+  "category": "Food",
+  "date": "2026-08-01"
 }
 ```
 
-Response
+Sample Response
 
 ```json
 {
-    "message":"Expense added successfully"
+  "message": "Expense added successfully"
 }
 ```
-
----
-
-## Future Improvements
-
-- SQLite / PostgreSQL support
-- User Authentication
-- Expense Update Endpoint
-- Pagination
-- Docker Deployment
-
----
-
-## Author
-
-Bharath Chand
